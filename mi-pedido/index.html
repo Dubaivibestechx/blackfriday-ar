@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Mi pedido · Black Friday Arg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{ --red:#e9202f; --ink:#1a1d21; --ink-2:#5b6472; --ink-3:#98a1ae; --line:#e7eaef; --bg:#f4f6f9;
+    --green:#1f7a5a; --green-soft:#e7f4ee; --radius:16px; }
+  body{font-family:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;min-height:100vh;line-height:1.5}
+  .top{background:#fff;border-bottom:3px solid var(--red);padding:14px 20px;display:flex;align-items:center;justify-content:center}
+  .top img{height:30px;width:auto;max-width:200px;display:block}
+  .wrap{max-width:500px;margin:0 auto;padding:20px 16px 48px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;box-shadow:0 2px 10px rgba(17,22,29,.04);margin-bottom:14px}
+  h1{font-size:21px;font-weight:900;letter-spacing:-.01em;margin-bottom:6px}
+  .lead{font-size:14.5px;color:var(--ink-2);margin-bottom:18px}
+  label{display:block;font-size:13px;font-weight:800;margin-bottom:7px;color:var(--ink)}
+  input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:13px 14px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff;margin-bottom:12px}
+  input:focus{outline:none;border-color:var(--red)}
+  .btn{width:100%;border:0;border-radius:12px;padding:15px;font-size:15.5px;font-weight:900;font-family:inherit;color:#fff;background:var(--red);cursor:pointer;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:9px}
+  .btn:active{opacity:.85}.btn:disabled{opacity:.55;cursor:default}
+  .spin{width:16px;height:16px;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .err{display:none;background:#fdecea;border:1px solid #f5c6c0;color:var(--red);border-radius:11px;padding:11px 13px;font-size:13.5px;font-weight:700;margin-top:6px}
+  .err.show{display:block}
+  .hide{display:none}
+  .status{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .status .dot{width:44px;height:44px;border-radius:50%;background:var(--green-soft);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .status .dot svg{width:24px;height:24px;stroke:var(--green);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  .status .t1{font-size:17px;font-weight:900;color:var(--green)}
+  .status .t2{font-size:13px;color:var(--ink-2)}
+  .sec-t{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);margin:2px 0 10px}
+  .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .row:last-child{border-bottom:0}
+  .row .k{color:var(--ink-2);font-weight:600;flex:0 0 auto}
+  .row .v{font-weight:800;text-align:right}
+  .row.tot .v{color:var(--red);font-size:17px}
+  .ship{background:#fff6e9;border:1px solid #ffe0b3;border-radius:12px;padding:13px 15px;margin-top:4px}
+  .ship .big{font-size:16px;font-weight:900;color:#9a5b00}
+  .ship .sm{font-size:13px;color:#7a5a2e;margin-top:3px;line-height:1.5}
+  .addr{font-size:14.5px;line-height:1.55;color:var(--ink)}
+  .foot{text-align:center;font-size:12px;color:var(--ink-3);margin-top:20px;line-height:1.6}
+</style>
+</head>
+<body>
+  <div class="top"><img src="/images/logo-bf.png" alt="Black Friday Arg" style="height:32px;width:auto;max-width:170px;display:block;"></div>
+  <div class="wrap">
+
+    <!-- FORM (sem token) -->
+    <div class="card hide" id="form-card">
+      <h1>Seguí tu pedido</h1>
+      <p class="lead">Ingresá el <b>correo o el teléfono</b> que usaste en la compra.</p>
+      <label for="q">Correo o teléfono</label>
+      <input id="q" type="text" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="on" placeholder="tucorreo@ejemplo.com o 11 2345 6789">
+      <div class="err" id="err-form"></div>
+      <button class="btn" id="btn-buscar"><span>Ver mi pedido</span></button>
+    </div>
+
+    <!-- LOADING -->
+    <div class="card" id="loading-card">
+      <p class="lead" style="margin:0;text-align:center"><span class="spin" style="border-color:rgba(233,32,47,.3);border-top-color:var(--red)"></span></p>
+    </div>
+
+    <!-- DETALLE -->
+    <div id="detail"></div>
+
+    <div class="foot">Black Friday Arg · Atención al cliente</div>
+  </div>
+
+<script>
+(function(){
+  var API = 'https://panel-ops-one.vercel.app/.netlify/functions/order-status';
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+  var money = function(n){ return '$' + (Number(n)||0).toLocaleString('es-AR',{maximumFractionDigits:0}); };
+  var MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  function addBiz(d, n){ var x=new Date(d.getTime()), a=0; while(a<n){ x.setDate(x.getDate()+1); var w=x.getDay(); if(w!==0&&w!==6) a++; } return x; }
+  function fdate(d){ return d.getDate()+' de '+MESES[d.getMonth()]; }
+  function show(el){ el.classList.remove('hide'); }
+  function hide(el){ el.classList.add('hide'); }
+  function showErr(msg){ var e=$('err-form'); e.textContent=msg; e.classList.add('show'); }
+
+  function render(o){
+    var created = new Date(o.created_at);
+    var fi = fdate(addBiz(created, 5)), ff = fdate(addBiz(created, 9));
+    var addrParts = [o.direccion, o.colonia, o.ciudad, o.estado, o.codigo_postal ? ('CP '+o.codigo_postal) : ''].filter(Boolean).map(esc);
+    var metodo = (o.metodo_pago==='card'||o.metodo_pago==='tarjeta'||o.metodo_pago==='clip') ? 'Tarjeta' : 'Transferencia';
+    var color = o.color ? (' · '+esc(o.color)) : '';
+    $('detail').innerHTML =
+      '<div class="card">'+
+        '<div class="status"><span class="dot"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span>'+
+          '<div><div class="t1">Pedido confirmado</div><div class="t2">Estamos preparando tu envío</div></div></div>'+
+      '</div>'+
+      '<div class="card">'+
+        '<div class="sec-t">Resumen del pedido</div>'+
+        '<div class="row"><span class="k">Producto</span><span class="v">'+esc(o.producto||'—')+color+'</span></div>'+
+        '<div class="row tot"><span class="k">Total</span><span class="v">'+money(o.total)+'</span></div>'+
+        '<div class="row"><span class="k">Fecha de compra</span><span class="v">'+fdate(created)+'</span></div>'+
+        '<div class="row"><span class="k">Medio de pago</span><span class="v">'+metodo+'</span></div>'+
+      '</div>'+
+      '<div class="card">'+
+        '<div class="sec-t">Entrega estimada</div>'+
+        '<div class="ship"><div class="big">Entre el '+fi+' y el '+ff+'</div>'+
+          '<div class="sm">Vas a recibir tu código de seguimiento en un plazo de hasta 48 h.</div></div>'+
+      '</div>'+
+      '<div class="card">'+
+        '<div class="sec-t">Dirección de entrega</div>'+
+        '<div class="addr">'+(addrParts.length?addrParts.join('<br>'):'—')+'</div>'+
+      '</div>'+
+      '<div class="card">'+
+        '<div class="sec-t">Datos del cliente</div>'+
+        '<div class="row"><span class="k">Nombre</span><span class="v">'+esc(o.nombre||'—')+'</span></div>'+
+        '<div class="row"><span class="k">Correo</span><span class="v">'+esc(o.email||'—')+'</span></div>'+
+        '<div class="row"><span class="k">Teléfono</span><span class="v">'+esc(o.telefono||'—')+'</span></div>'+
+      '</div>';
+    hide($('loading-card')); hide($('form-card'));
+  }
+
+  function fail(formMsg){
+    hide($('loading-card'));
+    show($('form-card'));
+    if(formMsg) showErr(formMsg);
+  }
+
+  function fetchJSON(opts){
+    return fetch(opts.url, opts.init).then(function(r){ return r.json().then(function(b){ return {ok:r.ok, b:b}; }); });
+  }
+
+  // 1) por token (link do e-mail)
+  var qp = new URLSearchParams(location.search);
+  var id = qp.get('id'), t = qp.get('t');
+  if (id && t) {
+    fetchJSON({ url: API + '?id=' + encodeURIComponent(id) + '&t=' + encodeURIComponent(t) })
+      .then(function(res){
+        if (res.ok && res.b && res.b.ok && res.b.orders && res.b.orders.length) render(res.b.orders[0]);
+        else fail('No pudimos abrir tu pedido con ese enlace. Buscalo con tu correo y teléfono.');
+      })
+      .catch(function(){ fail('Error de conexión. Probá de nuevo con tu correo y teléfono.'); });
+  } else {
+    fail(null); // sem token → mostra o form
+  }
+
+  // 2) busca por UM campo: email OU telefone (detecta pelo conteúdo)
+  $('btn-buscar').addEventListener('click', function(){
+    $('err-form').classList.remove('show');
+    var q = $('q').value.trim();
+    var isEmail = q.indexOf('@')>0 && q.indexOf('.')>0;
+    var digits = q.replace(/\D/g,'');
+    var isTel = !isEmail && digits.length>=6;
+    if(!isEmail && !isTel){ showErr('Ingresá tu correo o tu teléfono.'); return; }
+    var payload = isEmail ? {email:q.toLowerCase(), telefono:''} : {email:'', telefono:q};
+    var btn=this, sp=btn.querySelector('span'), txt=sp.textContent;
+    btn.disabled=true; sp.innerHTML='<span class="spin"></span> Buscando…';
+    fetchJSON({ url: API, init: { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) } })
+      .then(function(res){
+        btn.disabled=false; sp.textContent=txt;
+        if (res.ok && res.b && res.b.ok && res.b.orders && res.b.orders.length) render(res.b.orders[0]);
+        else showErr('No encontramos un pedido pagado con esos datos. Revisá el correo o el teléfono de tu compra.');
+      })
+      .catch(function(){ btn.disabled=false; sp.textContent=txt; showErr('Error de conexión. Intentá de nuevo.'); });
+  });
+  $('q').addEventListener('keydown', function(e){ if(e.key==='Enter') $('btn-buscar').click(); });
+})();
+</script>
+</body>
+</html>

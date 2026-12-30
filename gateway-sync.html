@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Sync catálogo → Gateway ARG</title>
+  <style>body{font-family:system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1a1a1a}
+    h2{font-size:18px} input{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px;margin:4px 0 12px;box-sizing:border-box}
+    button{background:#e9202f;color:#fff;border:none;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
+    pre{background:#f4f4f5;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;margin-top:16px}
+    label{font-size:14px;font-weight:600}</style>
+</head>
+<body>
+  <h2>Sincronizar catálogo → Gateway ARG (pago-seguro-ar)</h2>
+  <p>Empuja todo <code>window.PRODUCTS</code> de este funnel al gateway (precio autoritativo server-side).</p>
+  <label>Gateway base</label>
+  <input id="base" value="https://pago-seguro-ar.netlify.app">
+  <label>Seller key (GATEWAY_SELLER_KEY)</label>
+  <input id="key" type="password" placeholder="gwk_…" autocomplete="off">
+  <p><label><input type="checkbox" id="replace" checked> Reemplazar (borra del gateway los productos que ya no están)</label></p>
+  <button id="go">Sincronizar catálogo</button>
+  <pre id="out">—</pre>
+  <script src="/products.js"></script>
+  <script>
+    document.getElementById('go').addEventListener('click', async function () {
+      var out = document.getElementById('out'); out.textContent = 'Sincronizando…';
+      var P = window.PRODUCTS || {}; var slugs = Object.keys(P);
+      var products = slugs.map(function (s) { return { product_id: s, slug: s, name: (P[s].shortName || P[s].title || s), data: P[s] }; });
+      try {
+        var base = document.getElementById('base').value.replace(/\/$/, '');
+        var r = await fetch(base + '/.netlify/functions/gw-sync', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seller_key: document.getElementById('key').value, products: products, replace: document.getElementById('replace').checked })
+        });
+        out.textContent = 'HTTP ' + r.status + '\n' + (await r.text()) + '\n\nEnviados: ' + products.length;
+      } catch (e) { out.textContent = 'ERROR: ' + e.message; }
+    });
+  </script>
+</body>
+</html>

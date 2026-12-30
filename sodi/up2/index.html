@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Black Friday Arg — Retención Aduanera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --brand: #023055;
+      --brand-h: #011f3a;
+      --danger: #dc2626;
+      --warning: #f59e0b;
+      --yellow: #fbbf24;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --line: #e5e7eb;
+      --bg: #f3f4f6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text-main); min-height: 100vh; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+
+    /* iOS POPUP */
+    .ios-notif {
+      position: fixed;
+      top: -160px;
+      left: 12px;
+      right: 12px;
+      margin: 0 auto;
+      max-width: 400px;
+      background: rgba(30, 34, 42, 0.88);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 22px;
+      padding: 14px 16px 18px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 16px 40px -8px rgba(0,0,0,0.4);
+      z-index: 9999; opacity: 0;
+      transform: scale(0.94);
+      transform-origin: top center;
+      transition: top 0.6s cubic-bezier(0.19, 1.4, 0.22, 1),
+                  opacity 0.4s ease,
+                  transform 0.6s cubic-bezier(0.19, 1.4, 0.22, 1);
+    }
+    .ios-notif.show {
+      top: 12px;
+      opacity: 1;
+      transform: scale(1);
+    }
+    @supports (top: env(safe-area-inset-top)) {
+      .ios-notif.show { top: calc(12px + env(safe-area-inset-top)); }
+    }
+    .ios-icon { width: 42px; height: 42px; background: #005baa; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .ios-icon svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .ios-body { flex: 1; min-width: 0; }
+    .ios-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; gap: 8px; }
+    .ios-app { font-size: 12px; font-weight: 800; color: #fff; letter-spacing: -0.01em; white-space: nowrap; }
+    .ios-time { font-size: 11px; color: rgba(255,255,255,0.65); font-weight: 500; flex-shrink: 0; }
+    .ios-msg { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.92); line-height: 1.38; word-break: break-word; }
+    .ios-handle { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 32px; height: 3px; background: rgba(255,255,255,0.35); border-radius: 2px; }
+
+    /* LAYOUT — igual ao completar-pago */
+    .checkout-wrap {
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 16px 72px;
+    }
+    .panel-right {
+      background: #ffffff;
+      padding: 48px 52px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.07), 0 2px 12px rgba(0,0,0,.05);
+      height: fit-content;
+    }
+    @media(max-width: 640px) {
+      .checkout-wrap { padding: 0; }
+      .panel-right { border-radius: 0; padding: 32px 20px 56px; box-shadow: none; }
+    }
+
+    /* BREADCRUMB — igual ao completar-pago */
+    .right-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .right-breadcrumb .sep { color: #d1d5db; }
+    .right-breadcrumb .active { color: var(--text-main); font-weight: 600; }
+
+    /* MAIN CARD */
+    .main-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card-header {
+      background: var(--brand);
+      color: #fff;
+      padding: 18px 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .card-header-icon { width: 42px; height: 42px; background: rgba(255,255,255,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .card-header h2 { font-size: 18px; font-weight: 900; margin-bottom: 2px; }
+    .card-header p { font-size: 13px; font-weight: 600; opacity: 0.9; }
+    .card-body { padding: 20px; }
+
+    /* TRACKING STEPS */
+    .tracking { display: flex; align-items: center; justify-content: space-between; position: relative; margin-bottom: 24px; padding: 0 8px; }
+    .track-line { position: absolute; left: 8px; right: 8px; top: 18px; height: 3px; background: #e5e7eb; z-index: 0; }
+    .track-progress { height: 100%; width: 0; background: var(--brand); transition: width 1.2s ease; }
+    .track-step { display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 1; }
+    .track-circle {
+      width: 36px; height: 36px; border-radius: 50%; border: 2px solid #e5e7eb;
+      background: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 14px; transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .track-circle.done { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .track-circle.error { background: var(--danger); border-color: var(--danger); color: #fff; animation: pulse-err 1.8s infinite; }
+    .track-circle.loading { border-color: var(--warning); color: var(--warning); animation: pulse-warn 1.8s infinite; }
+    @keyframes pulse-err { 0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.3);} 50%{box-shadow:0 0 0 10px rgba(220,38,38,0);} }
+    @keyframes pulse-warn { 0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.3);} 50%{box-shadow:0 0 0 10px rgba(245,158,11,0);} }
+    @keyframes spin { to{transform:rotate(360deg)} }
+    .spin { animation: spin 1s linear infinite; }
+    .track-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+
+    /* ALERT */
+    .alert {
+      background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px;
+      padding: 16px; display: flex; gap: 12px;
+      opacity: 0; transform: translateY(14px); transition: all 0.7s cubic-bezier(0.16,1,0.3,1);
+      margin-bottom: 16px;
+    }
+    .alert.show { opacity: 1; transform: translateY(0); }
+    .alert-ico { width: 36px; height: 36px; background: var(--danger); color: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; flex-shrink: 0; }
+    .alert h3 { font-size: 15px; font-weight: 900; color: var(--text-main); margin-bottom: 3px; }
+    .alert p { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+
+    /* PRICE */
+    .price-block {
+      text-align: center; padding: 16px 0 20px;
+      opacity: 0; transform: translateY(14px); transition: all 0.7s cubic-bezier(0.16,1,0.3,1) 0.1s;
+    }
+    .price-block.show { opacity: 1; transform: translateY(0); }
+    .price-label { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); margin-bottom: 6px; }
+    .price-val { font-size: 52px; font-weight: 900; color: var(--brand); letter-spacing: -0.05em; }
+
+    /* BTN */
+    .btn-pay {
+      width: 100%; padding: 18px; background: var(--brand); color: #fff;
+      border: none; border-radius: 10px; font-size: 17px; font-weight: 900;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+      box-shadow: 0 4px 14px rgba(2,48,85,0.4);
+      transition: all 0.3s ease;
+      opacity: 0; transform: translateY(14px); transition: opacity 0.7s 0.2s, transform 0.7s 0.2s cubic-bezier(0.16,1,0.3,1), background 0.2s, transform 0.2s;
+    }
+    .btn-pay.show { opacity: 1; transform: translateY(0); }
+    .btn-pay:hover { background: var(--brand-h); transform: translateY(-2px); }
+    .btn-pay:active { transform: scale(0.98); }
+
+    .trust-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin-top: 12px; font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;
+      opacity: 0; transition: opacity 0.7s 0.3s;
+    }
+    .trust-row.show { opacity: 1; }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 20px 16px 32px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #9ca3af; }
+  </style>
+</head>
+<body>
+
+  <!-- iOS POPUP -->
+  <div class="ios-notif" id="iosNotif">
+    <div class="ios-icon">
+      <svg viewBox="0 0 24 24"><path d="M21 8.5 12 3 3 8.5v7L12 21l9-5.5v-7Z"/><path d="m3.3 8.8 8.7 5.1 8.7-5.1"/><path d="M12 21v-7"/></svg>
+    </div>
+    <div class="ios-body">
+      <div class="ios-top">
+        <span class="ios-app">Correo Argentino</span>
+        <span class="ios-time">ahora</span>
+      </div>
+      <div class="ios-msg">Tu envío está retenido en Aduana. Regularizá la tasa para continuar la entrega.</div>
+    </div>
+    <div class="ios-handle"></div>
+  </div>
+
+  <div class="checkout-wrap">
+    <main class="panel-right">
+
+      <!-- Logo — igual ao completar-pago -->
+      <div style="display:flex; justify-content:center; padding-bottom:4px;">
+        <img
+          src="/images/logo-bf.png"
+          alt="Black Friday Arg"
+          style="height:24px; object-fit:contain;"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';"
+        />
+        <div id="logoFallback" style="display:none; font-size:24px; font-weight:800; letter-spacing:-1px; color:#1f2937;">SODIM<span style="color:#E8231A;">AC</span></div>
+      </div>
+
+      <!-- Breadcrumb -->
+      <nav class="right-breadcrumb">
+        <span>Carrito</span>
+        <span class="sep">&#8250;</span>
+        <span>Información</span>
+        <span class="sep">&#8250;</span>
+        <span>Envío</span>
+        <span class="sep">&#8250;</span>
+        <span>Pago</span>
+        <span class="sep">&#8250;</span>
+        <span class="active">Aduana</span>
+      </nav>
+
+      <!-- Card de rastreamento -->
+      <div class="main-card">
+        <div class="card-header">
+          <div class="card-header-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h2>Retención Aduanera</h2>
+            <p>Black Friday Arg · Correo Argentino · Estado del envío</p>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="tracking">
+            <div class="track-line"><div class="track-progress" id="trackProgress"></div></div>
+            <div class="track-step">
+              <div class="track-circle done" id="t1">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <span class="track-label">Compra</span>
+            </div>
+            <div class="track-step">
+              <div class="track-circle" id="t2">2</div>
+              <span class="track-label">Depósito</span>
+            </div>
+            <div class="track-step">
+              <div class="track-circle" id="t3">3</div>
+              <span class="track-label">Aduana</span>
+            </div>
+            <div class="track-step">
+              <div class="track-circle" id="t4">4</div>
+              <span class="track-label">Entrega</span>
+            </div>
+          </div>
+
+          <div class="alert" id="alertBox">
+            <div class="alert-ico">!</div>
+            <div>
+              <h3>Retención aduanera</h3>
+              <p>Tu pedido de Black Friday Arg requiere regularización de la tasa para continuar con el envío.</p>
+            </div>
+          </div>
+
+          <div class="price-block" id="priceBlock">
+            <div class="price-label">Tasa de Retención Aduanera</div>
+            <div class="price-val">$24.500</div>
+          </div>
+
+          <button class="btn-pay" id="btnPay">
+            Pagar retención ahora
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+
+          <div class="trust-row" id="trustRow">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Black Friday Arg · Proceso 100% seguro · SSL encriptado
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer>Black Friday Arg · Proceso 100% seguro · Datos encriptados SSL</footer>
+
+  <script>
+    const trackProgress = document.getElementById('trackProgress');
+    const alertBox = document.getElementById('alertBox');
+    const priceBlock = document.getElementById('priceBlock');
+    const btnPay = document.getElementById('btnPay');
+    const trustRow = document.getElementById('trustRow');
+    const iosNotif = document.getElementById('iosNotif');
+
+    function setTrack(id, state) {
+      const el = document.getElementById(id);
+      el.className = 'track-circle ' + state;
+      if (state === 'done') el.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>';
+      else if (state === 'error') el.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+      else if (state === 'loading') el.innerHTML = '<svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+    }
+
+    setTimeout(() => { setTrack('t2','loading'); trackProgress.style.width='33%'; }, 900);
+    setTimeout(() => { setTimeout(() => iosNotif.classList.add('show'), 400); }, 1200);
+    setTimeout(() => { setTrack('t2','done'); setTrack('t3','loading'); trackProgress.style.width='66%'; }, 3000);
+    setTimeout(() => {
+      setTrack('t3','error'); setTrack('t4','error');
+      alertBox.classList.add('show');
+      priceBlock.classList.add('show');
+      btnPay.classList.add('show');
+      trustRow.classList.add('show');
+    }, 5200);
+
+    btnPay.addEventListener('click', () => { window.location.href = '/sodi/up2/pago/'; });
+    iosNotif.addEventListener('click', () => iosNotif.classList.remove('show'));
+  </script>
+</body>
+</html>

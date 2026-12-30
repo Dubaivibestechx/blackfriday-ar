@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Friday Arg — Pedido Confirmado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:     #023055;
+      --navy-h:   #011f3a;
+      --red:      #E8231A;
+      --green:    #059669;
+      --green-bg: #f0fdf4;
+      --green-br: #bbf7d0;
+      --text:     #0f172a;
+      --sub:      #475569;
+      --muted:    #94a3b8;
+      --border:   #e2e8f0;
+      --bg:       #f1f5f9;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f3f4f6;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ─── WRAPPER — igual ao checkout-wrap do completar-pago ─────────── */
+    .wrap {
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 16px 72px;
+    }
+
+    /* ─── COLUNA CENTRAL ─────────────────────────────────────────────── */
+    .col {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      height: fit-content;
+    }
+
+    /* ─── LOGO ────────────────────────────────────────────────────────── */
+    .logo-wrap img { height: 24px; object-fit: contain; }
+    .logo-fallback { display: none; font-size: 24px; font-weight: 800; letter-spacing: -1px; color: #1f2937; }
+    .logo-fallback span { color: var(--red); }
+
+    /* ─── BREADCRUMB — cópia exata do completar-pago ─────────────────── */
+    .right-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .right-breadcrumb .sep    { color: #d1d5db; }
+    .right-breadcrumb .active { color: #1f2937; font-weight: 600; }
+
+    /* ─── HERO CARD (confirmação) ─────────────────────────────────────── */
+    .hero-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.05);
+      overflow: hidden;
+    }
+
+    /* logo + breadcrumb — fora do card, alinhados ao conteúdo */
+    .col-header {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding: 48px 52px 0;
+    }
+
+    .hero-header {
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .hero-check {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      border: 2px solid rgba(255,255,255,.25);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .hero-check svg path {
+      stroke-dasharray: 28;
+      stroke-dashoffset: 28;
+      animation: draw 0.5s ease forwards 0.3s;
+    }
+
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+
+    .hero-text { flex: 1; }
+
+    .hero-text .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.55);
+      margin-bottom: 5px;
+    }
+
+    .hero-text h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.4px;
+      line-height: 1.15;
+    }
+
+    .hero-order {
+      font-size: 12px;
+      color: rgba(255,255,255,.45);
+      margin-top: 5px;
+      font-weight: 500;
+    }
+
+    .hero-order strong {
+      color: rgba(255,255,255,.75);
+      font-weight: 700;
+    }
+
+    .hero-body {
+      padding: 26px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .hero-desc {
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.7;
+    }
+
+    /* ─── PRÓXIMO PASO ────────────────────────────────────────────────── */
+    .next-step-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 24px rgba(0,0,0,.08), 0 1px 4px rgba(0,0,0,.05);
+      overflow: hidden;
+    }
+
+    .next-step-header {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step-num-badge {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .next-step-header h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.1px;
+    }
+
+    .next-step-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ─── LINHA DO ITEM ───────────────────────────────────────────────── */
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .item-label {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .item-sub {
+      font-size: 11.5px;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+
+    .item-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.6px;
+      white-space: nowrap;
+    }
+
+    /* ─── AVISO ARCA ──────────────────────────────────────────────────── */
+    .arca-notice {
+      display: flex;
+      gap: 13px;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .arca-icon { flex-shrink: 0; margin-top: 2px; }
+
+    .arca-text { display: flex; flex-direction: column; gap: 4px; }
+
+    .arca-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .arca-badge {
+      background: #e2e8f0;
+      color: #64748b;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .arca-desc {
+      font-size: 12px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+
+    /* ─── CTA ─────────────────────────────────────────────────────────── */
+    .btn-wrap { display: flex; flex-direction: column; gap: 10px; }
+
+    .btn-cta {
+      width: 100%;
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 16px 24px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.1px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(2,48,85,.25);
+    }
+
+    .btn-cta:hover  { background: var(--navy-h); box-shadow: 0 6px 18px rgba(2,48,85,.35); }
+    .btn-cta:active { transform: scale(0.99); }
+
+    .btn-hint {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    /* ─── TRUST STRIP ─────────────────────────────────────────────────── */
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 14px 20px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.04);
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ─── MODAL ───────────────────────────────────────────────────────── */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,.55);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 300;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .overlay.open { display: flex; }
+
+    @media (min-width: 540px) {
+      .overlay { align-items: center; padding: 20px; }
+      .modal { border-radius: 20px !important; }
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 20px 20px 0 0;
+      box-shadow: 0 -8px 40px rgba(0,0,0,.18);
+      overflow: hidden;
+      animation: slideModal 0.28s cubic-bezier(.25,.8,.25,1) forwards;
+    }
+
+    @keyframes slideModal {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-top {
+      height: 4px;
+      background: linear-gradient(90deg, var(--navy) 0%, #0e5fa0 100%);
+    }
+
+    .modal-drag {
+      display: flex;
+      justify-content: center;
+      padding: 10px 0 0;
+    }
+
+    .drag-pill {
+      width: 36px; height: 4px;
+      border-radius: 2px;
+      background: #e2e8f0;
+    }
+
+    .modal-head {
+      padding: 14px 24px 18px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head-text h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .modal-head-text p {
+      font-size: 12.5px;
+      color: var(--sub);
+      margin-top: 3px;
+    }
+
+    .modal-x {
+      background: #f1f5f9;
+      border: none;
+      border-radius: 50%;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--sub);
+      font-size: 17px;
+      line-height: 1;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: background 0.15s;
+    }
+
+    .modal-x:hover { background: #e2e8f0; }
+
+    .modal-body {
+      padding: 20px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mf {
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .mf:hover { border-color: #94a3b8; background: #f1f5f9; }
+
+    .mf label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .mf-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.2px;
+      pointer-events: none;
+      user-select: all;
+    }
+
+    .mf-hint {
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 1px;
+      transition: color 0.15s;
+    }
+
+    .mf.copied { border-color: var(--green-br); background: var(--green-bg); }
+    .mf.copied .mf-hint { color: var(--green); }
+    .mf.copied .mf-val  { color: var(--green); }
+
+    .modal-amount-box {
+      background: var(--green-bg);
+      border: 1.5px solid var(--green-br);
+      border-radius: 11px;
+      padding: 14px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-amount-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green);
+    }
+
+    .modal-amount-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.5px;
+    }
+
+    .btn-close-modal {
+      width: 100%;
+      background: #f1f5f9;
+      color: var(--text);
+      border: none;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      transition: background 0.15s;
+    }
+
+    .btn-close-modal:hover { background: #e2e8f0; }
+
+    /* ─── MOBILE ──────────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .wrap               { padding: 0; }
+      .col                { gap: 12px; }
+      .col-header         { padding: 28px 20px 0; gap: 20px; }
+      .hero-card          { margin: 0 14px; }
+      .next-step-card,
+      .trust-strip        { border-radius: 0; }
+      .hero-header        { padding: 22px 20px; }
+      .hero-body          { padding: 20px; }
+      .next-step-header   { padding: 14px 20px; }
+      .next-step-body     { padding: 18px 20px; }
+      .hero-text h1       { font-size: 21px; }
+      .modal-body         { padding: 16px 16px 20px; }
+      .modal-head         { padding: 12px 16px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrap">
+<div class="col">
+
+  <!-- Logo + breadcrumb — FORA do card -->
+  <div class="col-header">
+    <div style="display:flex; justify-content:center; padding-bottom:4px;">
+      <img src="/images/logo-bf.png" alt="Black Friday Arg"
+        style="height:24px; object-fit:contain;"
+        onerror="this.style.display='none'; document.getElementById('lf').style.display='block';" />
+      <div id="lf" style="display:none; font-size:24px; font-weight:800; letter-spacing:-1px; color:#1f2937;">SODIM<span style="color:#E8231A;">AC</span></div>
+    </div>
+    <nav class="right-breadcrumb">
+      <span>Carrito</span><span class="sep">&#8250;</span>
+      <span>Información</span><span class="sep">&#8250;</span>
+      <span>Envío</span><span class="sep">&#8250;</span>
+      <span>Pago</span><span class="sep">&#8250;</span>
+      <span class="active">Confirmación</span>
+    </nav>
+  </div>
+
+  <!-- Hero card — APENAS o bloco de felicitaciones -->
+  <div class="hero-card">
+    <div class="hero-header">
+      <div class="hero-check">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M5 13l5 5L19 7" stroke="#fff" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="hero-text">
+        <p class="label">Pago recibido</p>
+        <h1>¡Felicitaciones!</h1>
+        <p class="hero-order">Pedido <strong id="orderNum">#SD-000000</strong> · confirmado</p>
+      </div>
+    </div>
+
+    <div class="hero-body">
+      <p class="hero-desc">
+        Recibimos su transferencia y su descuento en <strong>Black Friday Arg</strong> está garantizado.
+        Para que su pedido sea despachado, hay un único paso pendiente relacionado con la
+        aduana argentina.
+      </p>
+    </div>
+  </div>
+
+  <!-- Próximo paso card -->
+  <div class="next-step-card">
+
+    <div class="next-step-header">
+      <div class="step-num-badge">1</div>
+      <h2>Acción requerida — Liberación Aduanera</h2>
+    </div>
+
+    <div class="next-step-body">
+
+      <!-- Linha do item -->
+      <div class="item-row">
+        <div>
+          <p class="item-label">Tasa de Liberación Aduanera</p>
+          <p class="item-sub">ARCA · Aduana Argentina · pago único</p>
+        </div>
+        <div class="item-price">$19.500</div>
+      </div>
+
+      <!-- Aviso ARCA -->
+      <div class="arca-notice">
+        <div class="arca-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#64748b" stroke-width="1.5"/>
+            <path d="M12 8v4M12 16h.01" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="arca-text">
+          <p class="arca-title">
+            Obligación reglamentaria
+            <span class="arca-badge">ARCA · Aduana</span>
+          </p>
+          <p class="arca-desc">
+            Cubre importación, despacho a plaza y verificación aduanera (Res.&nbsp;2024/441).
+            Pago único — sin costos adicionales. Sin abono, el pedido no puede ser despachado.
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="btn-wrap">
+        <button class="btn-cta" onclick="window.location.href='/sodi/felicitaciones/pago/'">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h14" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M15 7l5 5-5 5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 6v-.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5V7" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          Generar CVU para Pago
+        </button>
+        <p class="btn-hint">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6l-8-4z" fill="#94a3b8"/>
+          </svg>
+          Transferencia bancaria · CVU o Alias · pago único
+        </p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Trust strip — fora do hero mas dentro da col -->
+  <div class="trust-strip">
+    <div class="trust-item">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="11" width="18" height="11" rx="2" stroke="#94a3b8" stroke-width="1.5"/>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      SSL 256 bits
+    </div>
+    <div class="trust-item">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="10" stroke="#94a3b8" stroke-width="1.5"/>
+        <path d="M8 12l3 3 5-5" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Sitio verificado · Black Friday Arg
+    </div>
+    <div class="trust-item">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6l-8-4z" fill="#94a3b8"/>
+      </svg>
+      Transacción protegida
+    </div>
+  </div>
+
+</div><!-- col -->
+</div><!-- wrap -->
+
+<!-- ─── MODAL CVU ─────────────────────────────────────────────────────────── -->
+<div class="overlay" id="overlay" onclick="fecharSeOverlay(event)">
+  <div class="modal" id="modal">
+    <div class="modal-top"></div>
+    <div class="modal-drag"><div class="drag-pill"></div></div>
+
+    <div class="modal-head">
+      <div class="modal-head-text">
+        <h3>Datos para transferencia</h3>
+        <p>Transfiera exactamente <strong>$19.500</strong> y guarde el comprobante</p>
+      </div>
+      <button class="modal-x" onclick="fecharModal()">&#215;</button>
+    </div>
+
+    <div class="modal-body">
+
+      <div class="mf" id="mf-cvu" onclick="copiar('mf-cvu','cvu-val','cvu-hint','0000053600000046532727')">
+        <label>CVU</label>
+        <div class="mf-val" id="cvu-val">0000053600000046532727</div>
+        <div class="mf-hint" id="cvu-hint">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Tocar para copiar
+        </div>
+      </div>
+
+      <div class="mf" id="mf-alias" onclick="copiar('mf-alias','alias-val','alias-hint','cyber.ofertas11')">
+        <label>Alias</label>
+        <div class="mf-val" id="alias-val">cyber.ofertas11</div>
+        <div class="mf-hint" id="alias-hint">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Tocar para copiar
+        </div>
+      </div>
+
+      <div class="mf" style="cursor:default;">
+        <label>Nombre y Apellido</label>
+        <div class="mf-val">Gaston Carabajal</div>
+      </div>
+
+      <div class="modal-amount-box">
+        <span class="modal-amount-label">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="vertical-align:middle;margin-right:4px">
+            <circle cx="12" cy="12" r="10" stroke="#059669" stroke-width="1.5"/>
+            <path d="M8 12l3 3 5-5" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Importe exacto
+        </span>
+        <span class="modal-amount-value">$19.500,00</span>
+      </div>
+
+      <button class="btn-close-modal" onclick="fecharModal()">Cerrar</button>
+
+    </div>
+  </div>
+</div>
+
+<script>
+fetch('https://panel-ops-one.vercel.app/.netlify/functions/pay-config?funnel=ttshop-ar')
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(j){
+    var d=j&&j.data; if(!d) return;
+    if(d.cvu){
+      document.getElementById('cvu-val').textContent=d.cvu;
+      document.querySelector('#mf-cvu').setAttribute('onclick',"copiar('mf-cvu','cvu-val','cvu-hint','"+d.cvu+"')");
+    }
+    if(d.alias){
+      document.getElementById('alias-val').textContent=d.alias;
+      document.querySelector('#mf-alias').setAttribute('onclick',"copiar('mf-alias','alias-val','alias-hint','"+d.alias+"')");
+    }
+    if(d.titular){
+      var titFields=document.querySelectorAll('.mf');
+      if(titFields[2]){var v=titFields[2].querySelector('.mf-val');if(v)v.textContent=d.titular;}
+    }
+    var __arShow=(d.arHideExtra===false);
+    document.querySelectorAll('.mf').forEach(function(f){
+      var lab=f.querySelector('label');if(!lab)return;
+      var t=lab.textContent.toLowerCase();
+      if(t.indexOf('alias')>-1||t.indexOf('banco')>-1){f.style.display=__arShow?'':'none';}
+    });
+  }).catch(function(){});
+</script>
+<script>
+  // gera número de pedido fake mas realista
+  const pad = n => String(n).padStart(6, '0');
+  document.getElementById('orderNum').textContent =
+    '#SD-' + pad(Math.floor(Math.random() * 900000) + 100000);
+
+  function abrirModal() {
+    document.getElementById('overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function fecharModal() {
+    document.getElementById('overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function fecharSeOverlay(e) {
+    if (e.target === document.getElementById('overlay')) fecharModal();
+  }
+
+  function copiar(fieldId, valId, hintId, texto) {
+    navigator.clipboard.writeText(texto).then(() => {
+      const field = document.getElementById(fieldId);
+      const hint  = document.getElementById(hintId);
+      field.classList.add('copied');
+      hint.innerHTML = `
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+          <path d="M8 12l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Copiado!`;
+      setTimeout(() => {
+        field.classList.remove('copied');
+        hint.innerHTML = `
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+            <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Tocar para copiar`;
+      }, 2500);
+    });
+  }
+</script>
+</body>
+</html>

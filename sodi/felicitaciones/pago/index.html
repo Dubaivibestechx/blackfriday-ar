@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Friday Arg — Tasa de Liberación Aduanera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:    #023055;
+      --brand-h:  #011f3a;
+      --text:       #1f2937;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+      --input-bg:   #f9fafb;
+      --success:    #059669;
+      --radius:     8px;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f3f4f6;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .checkout-wrap {
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 16px 72px;
+    }
+
+    .panel-right {
+      background: #ffffff;
+      padding: 48px 52px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.07), 0 2px 12px rgba(0,0,0,.05);
+      height: fit-content;
+    }
+
+    /* ─── BREADCRUMB ──────────────────────────────────────────────────────── */
+    .right-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .right-breadcrumb .sep    { color: #d1d5db; }
+    .right-breadcrumb .active { color: var(--text); font-weight: 600; }
+
+    /* ─── HEADING ─────────────────────────────────────────────────────────── */
+    .section-heading h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.4px;
+    }
+    .section-heading p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.55;
+    }
+
+    /* ─── TAXA CARD (urgência) ────────────────────────────────────────────── */
+    .taxa-card {
+      border: 1.5px solid #fca5a5;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .taxa-urgency-bar {
+      background: #dc2626;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .taxa-urgency-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .urgency-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #fca5a5;
+      animation: urgpulse 1s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes urgpulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.45; transform: scale(0.8); }
+    }
+
+    .taxa-timer {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.5px;
+      font-variant-numeric: tabular-nums;
+      background: rgba(0,0,0,.18);
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .taxa-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      gap: 12px;
+      border-bottom: 1px solid #fee2e2;
+    }
+
+    .taxa-row-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .taxa-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .taxa-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .taxa-price-col {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      letter-spacing: -0.3px;
+    }
+
+    .taxa-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 16px;
+      background: #fff5f5;
+    }
+
+    .taxa-total-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #991b1b;
+    }
+
+    .taxa-total-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: #dc2626;
+      letter-spacing: -0.5px;
+    }
+
+    .taxa-expire-note {
+      font-size: 11px;
+      color: #b91c1c;
+      padding: 7px 16px 10px;
+      background: #fff5f5;
+      border-top: 1px solid #fee2e2;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* ─── BANK CARD ───────────────────────────────────────────────────────── */
+    .bank-card {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,.05);
+    }
+
+    .bank-card-header {
+      background: var(--input-bg);
+      border-bottom: 1.5px solid var(--border);
+      padding: 12px 20px;
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .bank-rows { display: flex; flex-direction: column; }
+
+    .bank-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .bank-row:last-child { border-bottom: none; }
+
+    .bank-row-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    .bank-row-right { display: flex; align-items: center; gap: 12px; min-width: 0; flex-shrink: 1; }
+
+    .bank-row-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-all;
+      text-align: right;
+    }
+
+    .btn-copy-sm {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s;
+      padding: 0;
+    }
+    .btn-copy-sm:hover  { background: var(--input-bg); color: var(--text); border-color: #c0c0c0; }
+    .btn-copy-sm.copied { color: var(--success); border-color: #a7d7c5; background: #f0faf6; }
+
+    /* ─── INSTRUCCIONES ───────────────────────────────────────────────────── */
+    .instr-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .instr-card-header {
+      background: var(--input-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 9px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .instr-card-body { padding: 0; }
+
+    .steps-list { display: flex; flex-direction: column; }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-item:last-child { border-bottom: none; }
+
+    .step-num {
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      background: #f3f4f6;
+      border: 1.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .step-text {
+      font-size: 12.5px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+    .step-text strong { font-weight: 600; color: var(--text); }
+
+    /* ─── UPLOAD ──────────────────────────────────────────────────────────── */
+    .upload-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .upload-card-header {
+      background: var(--input-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .upload-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .upload-zone {
+      border: 1.5px dashed #d1d5db;
+      border-radius: var(--radius);
+      background: var(--input-bg);
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .upload-zone:hover, .upload-zone.drag { border-color: var(--brand); background: #eef3f8; }
+    .upload-zone.has-file { border-style: solid; border-color: #a5b4c8; background: #ffffff; cursor: default; }
+
+    .upload-zone input {
+      position: absolute; inset: 0;
+      opacity: 0; cursor: pointer;
+      width: 100%; height: 100%;
+      z-index: 2;
+    }
+
+    .upload-zone.has-file input { pointer-events: none; }
+
+    .upload-empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 20px;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .upload-icon-wrap {
+      width: 44px; height: 44px;
+      background: #e5e7eb;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    .upload-icon-wrap svg { width: 20px; height: 20px; }
+    .upload-zone:hover .upload-icon-wrap, .upload-zone.drag .upload-icon-wrap { background: #d0dce8; }
+
+    .upload-main-text { font-size: 14px; font-weight: 600; color: var(--text); }
+    .upload-sub-text  { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .upload-formats   { font-size: 11px; color: #9ca3af; margin-top: 8px; }
+
+    .upload-preview { display: none; position: absolute; inset: 0; z-index: 1; }
+    .upload-zone.has-file .upload-empty   { display: none; }
+    .upload-zone.has-file .upload-preview { display: block; }
+
+    .preview-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .preview-pdf {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      gap: 8px;
+      padding: 20px;
+    }
+
+    .preview-pdf .pdf-name {
+      font-size: 12px; font-weight: 600;
+      color: #e5e7eb; text-align: center;
+      word-break: break-all; max-width: 240px;
+    }
+
+    .preview-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.92);
+      border-top: 1px solid #e5e7eb;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 3;
+    }
+
+    .preview-meta { display: flex; flex-direction: column; gap: 1px; }
+
+    .preview-fname {
+      font-size: 12px; font-weight: 600; color: #1f2937;
+      max-width: 220px; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .preview-fsize { font-size: 11px; color: #6b7280; }
+
+    .btn-rm {
+      background: #f3f4f6;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      cursor: pointer;
+      color: #374151;
+      font-size: 12px; font-weight: 600;
+      padding: 4px 10px;
+      white-space: nowrap;
+      transition: background 0.15s;
+      z-index: 4;
+    }
+    .btn-rm:hover { background: #e5e7eb; }
+
+    /* ─── CTA ─────────────────────────────────────────────────────────────── */
+    .btn-cta {
+      width: 100%;
+      background: var(--brand);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius);
+      padding: 15px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.1px;
+      transition: background 0.2s, transform 0.1s, opacity 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-cta:hover:not(:disabled)  { background: var(--brand-h); }
+    .btn-cta:active:not(:disabled) { transform: scale(0.99); }
+    .btn-cta:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-spinner {
+      width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+    .btn-cta.loading .btn-spinner { display: block; }
+    .btn-cta.loading .btn-label   { opacity: 0.7; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── TRUST ───────────────────────────────────────────────────────────── */
+    .trust-bar {
+      display: flex; align-items: center; justify-content: center;
+      gap: 20px; flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 11px; color: #9ca3af; font-weight: 500;
+    }
+
+    .footer-links {
+      display: flex; justify-content: center;
+      gap: 20px; flex-wrap: wrap;
+    }
+    .footer-links a {
+      font-size: 11px; color: #9ca3af;
+      text-decoration: none; transition: color 0.15s;
+    }
+    .footer-links a:hover { color: var(--muted); }
+
+    /* ─── VERIFICATION MODAL ──────────────────────────────────────────────── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(15,23,42,0.6);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 900;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .modal-overlay.show { opacity: 1; pointer-events: all; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      width: 100%; max-width: 420px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.22), 0 4px 20px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transform: translateY(20px) scale(0.96);
+      transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+    }
+    .modal-overlay.show .modal-card { transform: translateY(0) scale(1); }
+
+    .modal-topbar { height: 4px; background: #f1f5f9; position: relative; overflow: hidden; }
+    .modal-topbar-fill {
+      position: absolute; inset: 0 auto 0 0;
+      width: 0%;
+      background: linear-gradient(90deg, #E8231A 0%, #c41c14 100%);
+      transition: width 0.8s cubic-bezier(.4,0,.2,1);
+    }
+
+    .modal-body {
+      padding: 40px 36px 36px;
+      display: flex; flex-direction: column; align-items: center; gap: 28px;
+    }
+
+    .modal-footer {
+      display: flex; align-items: center; justify-content: center;
+      gap: 6px; font-size: 11px; color: #94a3b8; font-weight: 500;
+    }
+
+    .modal-icon-outer { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
+
+    .modal-icon-outer svg.spin-track {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      animation: spin 1.1s linear infinite;
+    }
+    .modal-icon-outer svg.spin-track circle {
+      stroke: #334155; stroke-width: 3;
+      stroke-dasharray: 200; stroke-dashoffset: 150;
+      fill: none; stroke-linecap: round;
+    }
+
+    .modal-icon-inner {
+      position: absolute; inset: 8px;
+      border-radius: 50%; background: #f1f5f9;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.4s ease;
+    }
+
+    .modal-icon-outer.done svg.spin-track { display: none; }
+    .modal-icon-outer.done .modal-icon-inner { background: #dcfce7; }
+
+    .check-svg { display: none; width: 32px; height: 32px; }
+    .modal-icon-outer.done .doc-icon  { display: none; }
+    .modal-icon-outer.done .check-svg { display: block; }
+
+    .check-svg circle { fill: #059669; }
+    .check-svg path {
+      stroke: #fff; stroke-width: 2.5;
+      stroke-linecap: round; stroke-linejoin: round;
+      fill: none; stroke-dasharray: 30; stroke-dashoffset: 30;
+    }
+    .modal-icon-outer.done .check-svg path { animation: draw-check 0.45s ease forwards 0.1s; }
+    @keyframes draw-check { to { stroke-dashoffset: 0; } }
+
+    .modal-texts { text-align: center; }
+    .modal-title {
+      font-size: 20px; font-weight: 800; color: #0f172a;
+      letter-spacing: -0.5px; line-height: 1.2; transition: color 0.3s;
+    }
+    .modal-subtitle {
+      font-size: 13.5px; color: #64748b;
+      margin-top: 7px; line-height: 1.6; font-weight: 400;
+    }
+
+    .modal-steps {
+      width: 100%; background: #f8fafc;
+      border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden;
+    }
+
+    .modal-step {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      transition: background 0.3s ease;
+    }
+    .modal-step:last-child  { border-bottom: none; }
+    .modal-step.active-step { background: #f8fafc; }
+    .modal-step.done-step   { background: #f0fdf4; }
+
+    .ms-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 13px; font-weight: 700;
+      transition: all 0.3s ease;
+      border: 2px solid #e2e8f0; background: #fff; color: #94a3b8;
+    }
+    .modal-step.active-step .ms-icon { border-color: #1e293b; background: #1e293b; color: #fff; box-shadow: 0 0 0 4px rgba(30,41,59,.10); }
+    .modal-step.done-step   .ms-icon { border-color: #059669; background: #059669; color: #fff; }
+
+    .ms-loader { display: none; width: 12px; height: 12px; border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; }
+    .modal-step.active-step .ms-num    { display: none; }
+    .modal-step.active-step .ms-loader { display: block; }
+    .modal-step.done-step   .ms-num    { display: none; }
+
+    .ms-check { display: none; font-size: 12px; }
+    .modal-step.done-step .ms-check  { display: block; }
+    .modal-step.done-step .ms-loader { display: none; }
+
+    .ms-label { flex: 1; font-size: 13.5px; font-weight: 500; color: #64748b; transition: color 0.25s; }
+    .modal-step.active-step .ms-label { color: #0f172a; font-weight: 700; }
+    .modal-step.done-step   .ms-label { color: #059669; font-weight: 600; }
+
+    .ms-tag { font-size: 10.5px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+    .ms-tag-wait    { background: #f1f5f9; color: #94a3b8; }
+    .ms-tag-running { background: #e2e8f0; color: #334155; }
+    .ms-tag-done    { background: #dcfce7; color: #059669; }
+
+    /* ─── TOAST ───────────────────────────────────────────────────────────── */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(70px);
+      background: #1a1a1a; color: #fff;
+      font-size: 13px; font-weight: 500;
+      padding: 10px 20px; border-radius: 30px;
+      z-index: 999; transition: transform 0.28s cubic-bezier(.22,1,.36,1);
+      white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.2);
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ─── MOBILE ──────────────────────────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .checkout-wrap { padding: 0; }
+      .panel-right { padding: 32px 20px 56px; border-radius: 0; box-shadow: none; max-width: 100%; }
+      .bank-row-right { min-width: 0; flex-shrink: 1; }
+      .bank-row-value { font-size: 13.5px; font-weight: 700; word-break: break-all; text-align: right; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="checkout-wrap">
+  <main class="panel-right">
+
+    <!-- Logo -->
+    <div style="display:flex; justify-content:center; padding-bottom:4px;">
+      <img src="/images/logo-bf.png" alt="Black Friday Arg"
+        style="height:24px; object-fit:contain;"
+        onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';" />
+      <div id="logoFallback" style="display:none; font-size:24px; font-weight:800; letter-spacing:-1px; color:#1f2937;">SODIM<span style="color:#E8231A;">AC</span></div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <nav class="right-breadcrumb">
+      <span>Carrito</span><span class="sep">›</span>
+      <span>Información</span><span class="sep">›</span>
+      <span>Envío</span><span class="sep">›</span>
+      <span>Pago</span><span class="sep">›</span>
+      <span class="active">Liberación Aduanera</span>
+    </nav>
+
+    <!-- Heading -->
+    <div class="section-heading">
+      <h1>Tasa de Liberación Aduanera</h1>
+      <p>Realice la transferencia del importe indicado y adjunte el comprobante para liberar su pedido.</p>
+    </div>
+
+    <!-- Taxa card — urgência -->
+    <div class="taxa-card">
+
+      <div class="taxa-urgency-bar">
+        <div class="taxa-urgency-left">
+          <span class="urgency-dot"></span>
+          Pedido reservado — vence en
+        </div>
+        <span class="taxa-timer" id="taxaTimer">29:47</span>
+      </div>
+
+      <div class="taxa-row">
+        <div class="taxa-row-left">
+          <div>
+            <p class="taxa-name">Tasa de Liberación Aduanera</p>
+            <p class="taxa-sub">ARCA · Aduana Argentina · Res. 2024/441</p>
+          </div>
+        </div>
+        <div class="taxa-price-col">$19.500</div>
+      </div>
+
+      <div class="taxa-total">
+        <span class="taxa-total-label">Total a abonar</span>
+        <span class="taxa-total-value">$19.500</span>
+      </div>
+
+      <div class="taxa-expire-note">
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none">
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" fill="#fca5a5"/>
+          <path d="M12 9v4M12 17h.01" stroke="#b91c1c" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Sin pago, su pedido será cancelado automáticamente al vencer el plazo.
+      </div>
+
+    </div>
+
+    <!-- Datos bancarios -->
+    <div class="bank-card">
+      <div class="bank-card-header">Datos para transferencia</div>
+      <div class="bank-rows">
+        <div class="bank-row">
+          <span class="bank-row-label">Alias</span>
+          <div class="bank-row-right">
+            <span class="bank-row-value" id="aliasVal">cyber.ofertas11</span>
+            <button class="btn-copy-sm" onclick="copiar('aliasVal',this)" aria-label="Copiar alias">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="bank-row">
+          <span class="bank-row-label">CVU</span>
+          <div class="bank-row-right">
+            <span class="bank-row-value" id="cvuVal">0000053600000046532727</span>
+            <button class="btn-copy-sm" onclick="copiar('cvuVal',this)" aria-label="Copiar CVU">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="bank-row">
+          <span class="bank-row-label">Nombre y Apellido</span>
+          <div class="bank-row-right">
+            <span class="bank-row-value">Gaston Carabajal</span>
+          </div>
+        </div>
+        <div class="bank-row">
+          <span class="bank-row-label">Importe exacto</span>
+          <div class="bank-row-right">
+            <span class="bank-row-value" style="color:#059669; font-weight:800;">$19.500,00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload -->
+    <div class="upload-card">
+      <div class="upload-card-header">Adjuntar comprobante de pago</div>
+      <div class="upload-card-body">
+
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept="image/*,.pdf" onchange="handleFile(this)" />
+
+          <div class="upload-empty">
+            <div class="upload-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
+              </svg>
+            </div>
+            <p class="upload-main-text">Seleccione o arrastre el comprobante</p>
+            <p class="upload-sub-text">Captura de pantalla, foto o archivo PDF del pago</p>
+            <p class="upload-formats">JPG · PNG · WEBP · PDF — máx. 10 MB</p>
+          </div>
+
+          <div class="upload-preview" id="uploadPreview">
+            <img class="preview-img" id="previewImg" src="" alt="Comprobante" />
+            <div class="preview-pdf" id="previewPdf">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" fill="#e5e7eb"/>
+                <path d="M14 2v6h6" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="pdf-name" id="pdfName">documento.pdf</span>
+            </div>
+            <div class="preview-overlay">
+              <div class="preview-meta">
+                <span class="preview-fname" id="fileName">—</span>
+                <span class="preview-fsize" id="fileSize">—</span>
+              </div>
+              <button class="btn-rm" onclick="removeFile()">Cambiar</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-cta" id="btnEnviar" onclick="enviar()" disabled>
+          <div class="btn-spinner" id="spinner"></div>
+          <span class="btn-label" id="btnLabel">Seleccione un comprobante para continuar</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Instrucciones -->
+    <div class="instr-card">
+      <div class="instr-card-header">Instrucciones de pago</div>
+      <div class="instr-card-body">
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <p class="step-text"><strong>Pedido en espera</strong> — Descuento reservado hasta acreditación de la tasa.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <p class="step-text"><strong>Transfiera $19.500</strong> — Use el CVU o Alias indicados arriba.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <p class="step-text"><strong>Adjunte el comprobante</strong> — Captura o PDF del pago en el campo de abajo.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <p class="step-text"><strong>Liberación inmediata</strong> — Pago validado → pedido despachado al instante.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust -->
+    <div class="trust-bar">
+      <div class="trust-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6l-8-4z" fill="#9ca3af"/>
+        </svg>
+        Proceso 100% seguro
+      </div>
+      <div class="trust-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="11" width="18" height="11" rx="2" stroke="#9ca3af" stroke-width="1.5"/>
+          <path d="M7 11V7a5 5 0 0110 0v4" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        SSL encriptado
+      </div>
+      <div class="trust-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none">
+          <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Verificación inmediata
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href="#">Política de reembolso</a>
+      <a href="#">Términos de servicio</a>
+      <a href="#">Privacidad</a>
+      <a href="mailto:soporte@blackfriday-arg.com">Contacto</a>
+    </div>
+
+  </main>
+</div>
+
+<!-- Modal de verificação -->
+<div class="modal-overlay" id="verifyModal">
+  <div class="modal-card">
+    <div class="modal-topbar">
+      <div class="modal-topbar-fill" id="modalBar"></div>
+    </div>
+    <div class="modal-body">
+
+      <div class="modal-icon-outer" id="modalIcon">
+        <svg class="spin-track" viewBox="0 0 80 80">
+          <circle cx="40" cy="40" r="36"/>
+        </svg>
+        <div class="modal-icon-inner">
+          <svg class="doc-icon" width="28" height="28" viewBox="0 0 24 24" fill="none">
+            <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" stroke="#475569" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" stroke="#475569" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="check-svg" viewBox="0 0 40 40">
+            <circle cx="20" cy="20" r="20"/>
+            <path d="M12 20l6 6 10-12"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="modal-texts">
+        <p class="modal-title" id="modalTitle">Verificando su comprobante</p>
+        <p class="modal-subtitle" id="modalSubtitle">Por favor, no cierre esta ventana mientras procesamos su pago.</p>
+      </div>
+
+      <div class="modal-steps">
+        <div class="modal-step active-step" id="mstep1">
+          <div class="ms-icon"><span class="ms-num">1</span><div class="ms-loader"></div><svg class="ms-check" width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="ms-label">Verificando comprobante adjunto</span>
+          <span class="ms-tag ms-tag-running" id="mtag1">En proceso</span>
+        </div>
+        <div class="modal-step" id="mstep2">
+          <div class="ms-icon"><span class="ms-num">2</span><div class="ms-loader"></div><svg class="ms-check" width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="ms-label">Validando transferencia bancaria</span>
+          <span class="ms-tag ms-tag-wait" id="mtag2">Pendiente</span>
+        </div>
+        <div class="modal-step" id="mstep3">
+          <div class="ms-icon"><span class="ms-num">3</span><div class="ms-loader"></div><svg class="ms-check" width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="ms-label">Confirmando datos del pedido</span>
+          <span class="ms-tag ms-tag-wait" id="mtag3">Pendiente</span>
+        </div>
+        <div class="modal-step" id="mstep4">
+          <div class="ms-icon"><span class="ms-num">4</span><div class="ms-loader"></div><svg class="ms-check" width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="ms-label">Liberando envío del pedido</span>
+          <span class="ms-tag ms-tag-wait" id="mtag4">Pendiente</span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6l-8-4z" fill="#94a3b8"/>
+        </svg>
+        Black Friday Arg · Proceso 100% seguro · Datos encriptados SSL
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ── Pay-config dinámico ── -->
+<script>
+  function setField(label, value) {
+    document.querySelectorAll('.bank-row').forEach(function(row){
+      var lbl = row.querySelector('.bank-row-label');
+      if (lbl && lbl.textContent.trim().toLowerCase().indexOf(label.toLowerCase()) > -1) {
+        var val = row.querySelector('.bank-row-value');
+        if (val) val.textContent = value;
+      }
+    });
+  }
+  fetch('https://panel-ops-one.vercel.app/.netlify/functions/pay-config?funnel=ttshop-ar')
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(j){
+      var d=j&&j.data; if(!d) return;
+      if(d.alias) setField('Alias',d.alias);
+      if(d.cvu) setField('CVU',d.cvu);
+      if(d.titular) setField('Nombre',d.titular);
+      if(d.banco) setField('Banco',d.banco);
+      var __arShow=(d.arHideExtra===false);
+      document.querySelectorAll('.bank-row').forEach(function(row){
+        var lab=row.querySelector('.bank-row-label');if(!lab)return;
+        var t=lab.textContent.toLowerCase();
+        if(t.indexOf('alias')>-1||t.indexOf('banco')>-1){row.style.display=__arShow?'':'none';}
+      });
+    }).catch(function(){});
+</script>
+
+<!-- ── Upsell Supabase ── -->
+<script>
+  window.__UPSELL = { total: 19500, producto: 'Upsell · Liberación Aduanera (BF)', attempt: 'upsell-bf-aduana' };
+  window.__sendUpsell = function(f){
+    try{
+      var SB_URL='https://pztnxxatkpjtwzbmhomb.supabase.co', SB_KEY='sb_publishable_08nIDb4ZtuVAfOZkAhJ6VA_4KiKXTr7', SB_SITE='ttshop-arg';
+      var order={}; try{order=JSON.parse(localStorage.getItem('foldease-order')||'{}')||{};}catch(e){}
+      var U=window.__UPSELL, qp=new URLSearchParams(location.search); function u(k){return qp.get(k)||null;}
+      function payShown(){ var o={}; document.querySelectorAll('.bank-row').forEach(function(row){var l=row.querySelector('.bank-row-label'),v=row.querySelector('.bank-row-value'); if(l&&v)o[l.textContent.trim()]=v.textContent.trim();}); return o; }
+      return (async function(){
+        var c_url=null,c_name=null,c_type=null;
+        if(f){ c_name=f.name; c_type=f.type; var path=SB_SITE+'/upsell_'+Date.now()+'_'+f.name.replace(/[^\w.\-]/g,'_');
+          try{ var up=await Promise.race([fetch(SB_URL+'/storage/v1/object/comprobantes/'+encodeURIComponent(path),{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':f.type||'application/octet-stream'},body:f}), new Promise(function(_r,_j){setTimeout(function(){_j(new Error('t'));},7000);})]); if(up&&up.ok)c_url='comprobantes/'+path; }catch(e){}
+        }
+        await fetch(SB_URL+'/rest/v1/orders',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({site:SB_SITE,status:'pago',nombre:order.nombre||null,telefono:order.telefono||null,email:order.email||null,direccion:order.direccion||null,ciudad:order.ciudad||null,estado:order.estado||null,codigo_postal:order.codigoPostal||null,metodo_pago:'spei',producto:U.producto,slug:order.slug||null,total:U.total,attempt_number:U.attempt,comprobante_filename:c_name,comprobante_type:c_type,comprobante_url:c_url,utm_source:u('utm_source'),utm_medium:u('utm_medium'),utm_campaign:u('utm_campaign'),utm_content:u('utm_content'),utm_term:u('utm_term'),ttclid:u('ttclid'),fbclid:u('fbclid'),gclid:u('gclid'),referrer:document.referrer||null,landing_url:location.href,pay_shown:payShown()})}).catch(function(){});
+      })();
+    }catch(e){ return Promise.resolve(); }
+  };
+</script>
+
+<script>
+  // timer de urgência — 29m47s contando para baixo
+  (function() {
+    let secs = 29 * 60 + 47;
+    const el = document.getElementById('taxaTimer');
+    if (!el) return;
+    function tick() {
+      if (secs <= 0) { el.textContent = '00:00'; return; }
+      secs--;
+      const m = String(Math.floor(secs / 60)).padStart(2,'0');
+      const s = String(secs % 60).padStart(2,'0');
+      el.textContent = m + ':' + s;
+      setTimeout(tick, 1000);
+    }
+    setTimeout(tick, 1000);
+  })();
+
+  const ICON_COPY  = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+  const ICON_CHECK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
+
+  function copiar(id, btn) {
+    const txt = document.getElementById(id).textContent.trim();
+    navigator.clipboard.writeText(txt).then(() => {
+      btn.innerHTML = ICON_CHECK; btn.classList.add('copied');
+      showToast('Copiado');
+      setTimeout(() => { btn.innerHTML = ICON_COPY; btn.classList.remove('copied'); }, 1800);
+    });
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg; el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  function handleFile(input) {
+    const f = input.files[0];
+    if (!f) return;
+    if (f.size > 10 * 1024 * 1024) { showToast('Archivo demasiado grande — máx. 10 MB'); input.value = ''; return; }
+
+    const isPdf = f.type === 'application/pdf';
+    const zone  = document.getElementById('uploadZone');
+
+    document.getElementById('fileName').textContent = f.name;
+    document.getElementById('fileSize').textContent = fmtBytes(f.size);
+
+    if (isPdf) {
+      document.getElementById('previewImg').style.display = 'none';
+      document.getElementById('previewPdf').style.display = 'flex';
+      document.getElementById('pdfName').textContent = f.name;
+    } else {
+      document.getElementById('previewPdf').style.display = 'none';
+      const img = document.getElementById('previewImg');
+      img.style.display = 'block';
+      const reader = new FileReader();
+      reader.onload = e => { img.src = e.target.result; };
+      reader.readAsDataURL(f);
+    }
+
+    zone.classList.add('has-file');
+    const btn = document.getElementById('btnEnviar');
+    btn.disabled = false;
+    document.getElementById('btnLabel').textContent = 'Confirmar y enviar comprobante de pago';
+  }
+
+  function removeFile() {
+    document.getElementById('fileInput').value = '';
+    document.getElementById('uploadZone').classList.remove('has-file');
+    document.getElementById('previewImg').src = '';
+    document.getElementById('previewImg').style.display = 'none';
+    document.getElementById('previewPdf').style.display = 'none';
+    document.getElementById('btnEnviar').disabled = true;
+    document.getElementById('btnLabel').textContent = 'Seleccione un comprobante para continuar';
+  }
+
+  function fmtBytes(b) {
+    if (b < 1024) return b + ' B';
+    if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1048576).toFixed(2) + ' MB';
+  }
+
+  const zone = document.getElementById('uploadZone');
+  zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('drag'); });
+  zone.addEventListener('dragleave', ()  => zone.classList.remove('drag'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('drag');
+    if (e.dataTransfer.files.length) {
+      document.getElementById('fileInput').files = e.dataTransfer.files;
+      handleFile(document.getElementById('fileInput'));
+    }
+  });
+
+  function enviar() {
+    var btn = document.getElementById('btnEnviar');
+    btn.disabled = true; btn.classList.add('loading');
+    document.getElementById('btnLabel').textContent = 'Procesando...';
+
+    var selectedFile = null;
+    try { selectedFile = document.getElementById('fileInput').files[0] || null; } catch(e){}
+
+    var __sbP = (window.__sendUpsell ? window.__sendUpsell(selectedFile) : Promise.resolve());
+    Promise.race([__sbP, new Promise(function(r){setTimeout(r,9000);})]).finally(function(){
+      window.location.href = '/sodi/verificando-pago/?next=up2';
+    });
+  }
+</script>
+
+</body>
+</html>

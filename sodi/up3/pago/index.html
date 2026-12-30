@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Friday Arg — Despacho prioritario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brand:    #023055;
+      --brand-h:  #011f3a;
+      --dark:       #1a1a1a;
+      --text:       #1f2937;
+      --muted:      #6b7280;
+      --border:     #e5e7eb;
+      --input-bg:   #f9fafb;
+      --success:    #059669;
+      --danger:     #dc2626;
+      --radius:     8px;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #f3f4f6;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ─── LAYOUT ─── */
+    .checkout-wrap {
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 40px 16px 72px;
+    }
+
+    .panel-right {
+      background: #ffffff;
+      padding: 48px 52px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      width: 100%;
+      max-width: 600px;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.07), 0 2px 12px rgba(0,0,0,.05);
+      height: fit-content;
+    }
+
+    /* ─── BREADCRUMB ─── */
+    .right-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .right-breadcrumb .sep    { color: #d1d5db; }
+    .right-breadcrumb .active { color: var(--text); font-weight: 600; }
+
+    /* ─── SECTION HEADING ─── */
+    .section-heading h1 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.4px;
+    }
+    .section-heading p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.55;
+    }
+
+    /* ─── TOTAL BADGE ─── */
+    .total-badge {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+    }
+    .total-badge-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+    .total-badge-value { font-size: 22px; font-weight: 800; color: var(--brand); letter-spacing: -0.5px; }
+
+    /* ─── BANK CARD ─── */
+    .bank-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .bank-card-header { background: var(--input-bg); border-bottom: 1px solid var(--border); padding: 10px 16px; display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .bank-rows { display: flex; flex-direction: column; }
+    .bank-row { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; gap: 12px; border-bottom: 1px solid var(--border); }
+    .bank-row:last-child { border-bottom: none; }
+    .bank-row-label { font-size: 12.5px; color: var(--muted); font-weight: 500; flex-shrink: 0; }
+    .bank-row-right { display: flex; align-items: center; gap: 10px; }
+    .bank-row-value { font-size: 14px; font-weight: 600; color: var(--text); word-break: break-all; text-align: right; }
+    .btn-copy-sm { background: none; border: 1px solid var(--border); border-radius: 6px; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; color: var(--muted); cursor: pointer; flex-shrink: 0; transition: all 0.15s; padding: 0; }
+    .btn-copy-sm:hover { background: var(--input-bg); color: var(--text); border-color: #c0c0c0; }
+    .btn-copy-sm.copied { color: var(--success); border-color: #a7d7c5; background: #f0faf6; }
+
+    /* ─── UPLOAD CARD ─── */
+    .upload-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .upload-card-header { background: var(--input-bg); border-bottom: 1px solid var(--border); padding: 10px 16px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .upload-card-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .upload-zone { border: 1.5px dashed #d1d5db; border-radius: var(--radius); background: var(--input-bg); min-height: 180px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; overflow: hidden; transition: border-color 0.2s, background 0.2s; }
+    .upload-zone:hover, .upload-zone.drag { border-color: var(--brand); background: #eef3f8; }
+    .upload-zone.has-file { border-style: solid; border-color: #a5b4c8; background: #ffffff; cursor: default; }
+    .upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; z-index: 2; }
+    .upload-zone.has-file input { pointer-events: none; }
+    .upload-empty { display: flex; flex-direction: column; align-items: center; padding: 28px 20px; text-align: center; pointer-events: none; }
+    .upload-icon-wrap { width: 44px; height: 44px; background: #e5e7eb; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; transition: background 0.2s; }
+    .upload-icon-wrap svg { width: 20px; height: 20px; }
+    .upload-zone:hover .upload-icon-wrap, .upload-zone.drag .upload-icon-wrap { background: #d0dce8; }
+    .upload-main-text { font-size: 14px; font-weight: 600; color: var(--text); }
+    .upload-sub-text  { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .upload-formats   { font-size: 11px; color: #9ca3af; margin-top: 8px; }
+    .upload-preview { display: none; position: absolute; inset: 0; z-index: 1; }
+    .upload-zone.has-file .upload-empty   { display: none; }
+    .upload-zone.has-file .upload-preview { display: block; }
+    .preview-img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .preview-pdf { display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 8px; padding: 20px; }
+    .preview-pdf svg { opacity: 0.7; }
+    .preview-pdf .pdf-name { font-size: 12px; font-weight: 600; color: #6b7280; text-align: center; word-break: break-all; max-width: 240px; }
+    .preview-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.92); border-top: 1px solid #e5e7eb; padding: 8px 14px; display: flex; align-items: center; justify-content: space-between; z-index: 3; }
+    .preview-meta { display: flex; flex-direction: column; gap: 1px; }
+    .preview-fname { font-size: 12px; font-weight: 600; color: #1f2937; max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .preview-fsize { font-size: 11px; color: #6b7280; }
+    .btn-rm { background: #f3f4f6; border: 1px solid #e5e7eb; border-radius: 6px; cursor: pointer; color: #374151; font-size: 12px; font-weight: 600; padding: 4px 10px; white-space: nowrap; transition: background 0.15s; z-index: 4; }
+    .btn-rm:hover { background: #e5e7eb; }
+
+    /* ─── CTA ─── */
+    .btn-cta { width: 100%; background: var(--brand); color: #fff; border: none; border-radius: var(--radius); padding: 15px 20px; font-size: 15px; font-weight: 700; cursor: pointer; letter-spacing: 0.1px; transition: background 0.2s, transform 0.1s, opacity 0.2s; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: inherit; }
+    .btn-cta:hover:not(:disabled)  { background: var(--brand-h); }
+    .btn-cta:active:not(:disabled) { transform: scale(0.99); }
+    .btn-cta:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: spin 0.7s linear infinite; display: none; }
+    .btn-cta.loading .btn-spinner { display: block; }
+    .btn-cta.loading .btn-label   { opacity: 0.7; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ─── INSTRUCCIONES CARD ─── */
+    .instr-card { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .instr-card-header { background: var(--input-bg); border-bottom: 1px solid var(--border); padding: 10px 16px; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .instr-card-body { padding: 4px 16px 10px; }
+    .steps-list { display: flex; flex-direction: column; }
+    .step-item { display: flex; gap: 12px; padding: 7px 0; position: relative; }
+    .step-item:not(:last-child)::after { content: ''; position: absolute; left: 14px; top: 36px; bottom: 0; width: 1px; background: #e5e7eb; }
+    .step-num { width: 28px; height: 28px; border-radius: 50%; background: #f3f4f6; border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--muted); flex-shrink: 0; }
+    .step-text { padding-top: 4px; font-size: 13px; color: var(--text); line-height: 1.5; }
+    .step-text strong { font-weight: 600; }
+
+    /* ─── TRUST BAR ─── */
+    .trust-bar { display: flex; align-items: center; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: #9ca3af; font-weight: 500; }
+
+    /* ─── FOOTER LINKS ─── */
+    .footer-links { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { font-size: 11px; color: #9ca3af; text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--muted); }
+
+    /* ─── TOAST ─── */
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(70px); background: #1a1a1a; color: #fff; font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: 30px; z-index: 999; transition: transform 0.28s cubic-bezier(.22,1,.36,1); white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 600px) {
+      .checkout-wrap { padding: 0; }
+      .panel-right { padding: 32px 20px 56px; border-radius: 0; box-shadow: none; max-width: 100%; }
+      .bank-row { flex-wrap: wrap; }
+      .bank-row-value { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="checkout-wrap">
+  <main class="panel-right">
+
+    <!-- Logo -->
+    <div style="display:flex; justify-content:center; padding-bottom:4px;">
+      <img
+        src="/images/logo-bf.png"
+        alt="Black Friday Arg"
+        style="height:24px; object-fit:contain;"
+        onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';"
+      />
+      <div id="logoFallback" style="display:none; font-size:24px; font-weight:800; letter-spacing:-1px; color:#1f2937;">SODIM<span style="color:#E8231A;">AC</span></div>
+    </div>
+
+    <!-- Breadcrumb -->
+    <nav class="right-breadcrumb">
+      <span>Carrito</span>
+      <span class="sep">›</span>
+      <span>Información</span>
+      <span class="sep">›</span>
+      <span>Envío</span>
+      <span class="sep">›</span>
+      <span>Pago</span>
+      <span class="sep">›</span>
+      <span>Aduana</span>
+      <span class="sep">›</span>
+      <span class="active">Despacho</span>
+    </nav>
+
+    <!-- Heading -->
+    <div class="section-heading">
+      <h1>Prioridad de despacho</h1>
+      <p>Añadí la prioridad de despacho para que tu pedido sea enviado hoy hasta las 18:00 hs.</p>
+    </div>
+
+    <!-- Total a transferir -->
+    <div class="total-badge">
+      <span class="total-badge-label">Total a transferir</span>
+      <span class="total-badge-value">$14.900</span>
+    </div>
+
+    <!-- Datos bancarios -->
+    <div class="bank-card">
+      <div class="bank-card-header">Datos para transferencia</div>
+      <div class="bank-rows">
+        <div class="bank-row">
+          <span class="bank-row-label">Alias</span>
+          <div class="bank-row-right">
+            <span class="bank-row-value" id="aliasVal">cyber.ofertas11</span>
+            <button class="btn-copy-sm" onclick="copiar('aliasVal',this)" aria-label="Copiar alias">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="bank-row">
+          <span class="bank-row-label">CVU</span>
+          <div class="bank-row-right">
+            <span class="bank-row-value" id="cvuVal">0000053600000046532727</span>
+            <button class="btn-copy-sm" onclick="copiar('cvuVal',this)" aria-label="Copiar CVU">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="bank-row">
+          <span class="bank-row-label">Nombre y Apellido</span>
+          <div class="bank-row-right">
+            <span class="bank-row-value">Gaston Carabajal</span>
+          </div>
+        </div>
+        <div class="bank-row">
+          <span class="bank-row-label">Banco</span>
+          <div class="bank-row-right">
+            <span class="bank-row-value">Ágil Pagos</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Upload — PRIMEIRO -->
+    <div class="upload-card">
+      <div class="upload-card-header">Adjuntar comprobante de pago</div>
+      <div class="upload-card-body">
+
+        <div class="upload-zone" id="uploadZone">
+          <input type="file" id="fileInput" accept="image/*,.pdf" onchange="handleFile(this)" />
+
+          <div class="upload-empty">
+            <div class="upload-icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48"/>
+              </svg>
+            </div>
+            <p class="upload-main-text">Seleccione o arrastre el comprobante</p>
+            <p class="upload-sub-text">Captura de pantalla, foto o archivo PDF del pago</p>
+            <p class="upload-formats">JPG · PNG · WEBP · PDF — máx. 10 MB</p>
+          </div>
+
+          <div class="upload-preview" id="uploadPreview">
+            <img class="preview-img" id="previewImg" src="" alt="Comprobante" />
+            <div class="preview-pdf" id="previewPdf">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z" fill="#e5e7eb"/>
+                <path d="M14 2v6h6" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M9 13h6M9 17h4" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+              <span class="pdf-name" id="pdfName">documento.pdf</span>
+            </div>
+            <div class="preview-overlay">
+              <div class="preview-meta">
+                <span class="preview-fname" id="fileName">—</span>
+                <span class="preview-fsize" id="fileSize">—</span>
+              </div>
+              <button class="btn-rm" onclick="removeFile()">Cambiar</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-cta" id="btnEnviar" onclick="enviar()" disabled>
+          <div class="btn-spinner" id="spinner"></div>
+          <span class="btn-label" id="btnLabel">Seleccione un comprobante para continuar</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Card Instrucciones — DEPOIS do upload -->
+    <div class="instr-card">
+      <div class="instr-card-header">Instrucciones de pago</div>
+      <div class="instr-card-body">
+        <div class="steps-list">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <p class="step-text"><strong>Tasa aduanera abonada</strong> — Su pedido fue liberado de aduana. Ahora puede activar el despacho prioritario.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <p class="step-text"><strong>Transferencia bancaria</strong> — Transfiera exactamente $14.900 al CVU o Alias indicado en el apartado superior.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <p class="step-text"><strong>Envío del comprobante</strong> — Adjunte la captura de pantalla o el archivo PDF del comprobante en el campo de arriba.</p>
+          </div>
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <p class="step-text"><strong>Despacho hoy</strong> — Una vez confirmado el pago, su pedido será despachado hoy hasta las 18:00 hs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust -->
+    <div class="trust-bar">
+      <div class="trust-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6v6c0 5.25 3.5 10.15 8 11.35C16.5 22.15 20 17.25 20 12V6l-8-4z" fill="#9ca3af"/></svg>
+        Proceso 100% seguro
+      </div>
+      <div class="trust-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="3" y="11" width="18" height="11" rx="2" stroke="#9ca3af" stroke-width="1.5"/><path d="M7 11V7a5 5 0 0110 0v4" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/></svg>
+        SSL encriptado
+      </div>
+      <div class="trust-item">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Verificación inmediata
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-links">
+      <a href="#">Política de reembolso</a>
+      <a href="#">Términos de servicio</a>
+      <a href="#">Privacidad</a>
+      <a href="mailto:soporte@blackfriday-arg.com">Contacto</a>
+    </div>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- pay-config + upsell Supabase -->
+<script>
+function setField(label, value) {
+  document.querySelectorAll('.bank-row').forEach(function(row){
+    var lbl = row.querySelector('.bank-row-label');
+    if (lbl && lbl.textContent.trim().toLowerCase().indexOf(label.toLowerCase()) > -1) {
+      var val = row.querySelector('.bank-row-value');
+      if (val) val.textContent = value;
+    }
+  });
+}
+fetch('https://panel-ops-one.vercel.app/.netlify/functions/pay-config?funnel=ttshop-ar')
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(j){
+    var d=j&&j.data; if(!d) return;
+    if(d.alias) setField('Alias',d.alias);
+    if(d.cvu) setField('CVU',d.cvu);
+    if(d.titular) setField('Nombre',d.titular);
+    if(d.banco) setField('Banco',d.banco);
+    var __arShow=(d.arHideExtra===false);
+    document.querySelectorAll('.bank-row').forEach(function(row){
+      var lab=row.querySelector('.bank-row-label');if(!lab)return;
+      var t=lab.textContent.toLowerCase();
+      if(t.indexOf('alias')>-1||t.indexOf('banco')>-1){row.style.display=__arShow?'':'none';}
+    });
+  }).catch(function(){});
+
+window.__UPSELL = { total: 14900, producto: 'Upsell · Despacho Prioritario (BF)', attempt: 'upsell-bf-despacho' };
+
+window.__sendUpsell = function(f){
+  try{
+    var SB_URL='https://pztnxxatkpjtwzbmhomb.supabase.co', SB_KEY='sb_publishable_08nIDb4ZtuVAfOZkAhJ6VA_4KiKXTr7', SB_SITE='ttshop-arg';
+    var order={}; try{order=JSON.parse(localStorage.getItem('foldease-order')||'{}')||{};}catch(e){}
+    var U=window.__UPSELL, qp=new URLSearchParams(location.search); function u(k){return qp.get(k)||null;}
+    function payShown(){ var o={}; document.querySelectorAll('.bank-row').forEach(function(row){var l=row.querySelector('.bank-row-label'),v=row.querySelector('.bank-row-value'); if(l&&v)o[l.textContent.trim()]=v.textContent.trim();}); return o; }
+    return (async function(){
+      var c_url=null,c_name=null,c_type=null;
+      if(f){ c_name=f.name; c_type=f.type; var path=SB_SITE+'/upsell_'+Date.now()+'_'+f.name.replace(/[^\w.\-]/g,'_');
+        try{ var up=await Promise.race([fetch(SB_URL+'/storage/v1/object/comprobantes/'+encodeURIComponent(path),{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':f.type||'application/octet-stream'},body:f}), new Promise(function(_r,_j){setTimeout(function(){_j(new Error('t'));},7000);})]); if(up&&up.ok)c_url='comprobantes/'+path; }catch(e){}
+      }
+      await fetch(SB_URL+'/rest/v1/orders',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({site:SB_SITE,status:'pago',nombre:order.nombre||null,telefono:order.telefono||null,email:order.email||null,direccion:order.direccion||null,ciudad:order.ciudad||null,estado:order.estado||null,codigo_postal:order.codigoPostal||null,metodo_pago:'spei',producto:U.producto,slug:order.slug||null,total:U.total,attempt_number:U.attempt,comprobante_filename:c_name,comprobante_type:c_type,comprobante_url:c_url,utm_source:u('utm_source'),utm_medium:u('utm_medium'),utm_campaign:u('utm_campaign'),utm_content:u('utm_content'),utm_term:u('utm_term'),ttclid:u('ttclid'),fbclid:u('fbclid'),gclid:u('gclid'),referrer:document.referrer||null,landing_url:location.href,pay_shown:payShown()})}).catch(function(){});
+    })();
+  }catch(e){ return Promise.resolve(); }
+};
+</script>
+
+<script>
+  const ICON_COPY  = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+  const ICON_CHECK = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>`;
+
+  function copiar(id, btn) {
+    const txt = document.getElementById(id).textContent.trim();
+    navigator.clipboard.writeText(txt).then(() => {
+      btn.innerHTML = ICON_CHECK;
+      btn.classList.add('copied');
+      showToast('Copiado');
+      setTimeout(() => { btn.innerHTML = ICON_COPY; btn.classList.remove('copied'); }, 1800);
+    });
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 2000);
+  }
+
+  function handleFile(input) {
+    const f = input.files[0];
+    if (!f) return;
+    if (f.size > 10 * 1024 * 1024) { showToast('Archivo demasiado grande — máx. 10 MB'); input.value = ''; return; }
+
+    const isPdf = f.type === 'application/pdf';
+    const zone  = document.getElementById('uploadZone');
+
+    document.getElementById('fileName').textContent = f.name;
+    document.getElementById('fileSize').textContent = (f.size / 1024).toFixed(0) + ' KB';
+
+    if (isPdf) {
+      document.getElementById('previewImg').style.display = 'none';
+      document.getElementById('previewPdf').style.display = 'flex';
+      document.getElementById('pdfName').textContent = f.name;
+    } else {
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('previewImg').src = e.target.result;
+        document.getElementById('previewImg').style.display = 'block';
+        document.getElementById('previewPdf').style.display = 'none';
+      };
+      reader.readAsDataURL(f);
+    }
+
+    zone.classList.add('has-file');
+    const btn = document.getElementById('btnEnviar');
+    btn.disabled = false;
+    document.getElementById('btnLabel').textContent = 'Confirmar despacho prioritario';
+  }
+
+  function removeFile() {
+    document.getElementById('uploadZone').classList.remove('has-file');
+    document.getElementById('fileInput').value = '';
+    document.getElementById('previewImg').src = '';
+    const btn = document.getElementById('btnEnviar');
+    btn.disabled = true;
+    document.getElementById('btnLabel').textContent = 'Seleccione un comprobante para continuar';
+  }
+
+  function enviar() {
+    var btn = document.getElementById('btnEnviar');
+    btn.disabled = true; btn.classList.add('loading');
+    document.getElementById('btnLabel').textContent = 'Procesando...';
+    var selectedFile = null;
+    try { selectedFile = document.getElementById('fileInput').files[0] || null; } catch(e){}
+    var __sbP = (window.__sendUpsell ? window.__sendUpsell(selectedFile) : Promise.resolve());
+    Promise.race([__sbP, new Promise(function(r){setTimeout(r,9000);})]).finally(function(){
+      window.location.href = '/sodi/verificando-pago/?next=gracias';
+    });
+  }
+
+  // drag & drop
+  const zone = document.getElementById('uploadZone');
+  zone.addEventListener('dragover',  e => { e.preventDefault(); zone.classList.add('drag'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault();
+    zone.classList.remove('drag');
+    const f = e.dataTransfer.files[0];
+    if (f) { const dt = new DataTransfer(); dt.items.add(f); document.getElementById('fileInput').files = dt.files; handleFile(document.getElementById('fileInput')); }
+  });
+</script>
+</body>
+</html>

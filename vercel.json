@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    { "source": "/u", "destination": "https://sms-recovery-st.netlify.app/.netlify/functions/sms-recovery" },
+    { "source": "/.netlify/functions/:fn", "destination": "/api/:fn" }
+  ],
+  "redirects": [
+    { "source": "/taladro-makita-166-piezas", "destination": "/taladro-mkt-166-piezas/", "permanent": true },
+    { "source": "/taladro-makita-166-piezas/:path*", "destination": "/taladro-mkt-166-piezas/:path*", "permanent": true },
+    { "source": "/herramientas/motosierra-makita", "destination": "/herramientas/motosierra-mkt/", "permanent": true },
+    { "source": "/herramientas/motosierra-makita/:path*", "destination": "/herramientas/motosierra-mkt/:path*", "permanent": true }
+  ],
+  "headers": [
+    { "source": "/images/:path*", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, immutable" }] },
+    { "source": "/css/:path*", "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, must-revalidate" }] }
+  ]
+}
