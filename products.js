@@ -3610,8 +3610,8 @@ window.PRODUCTS = {
       brand: 'CrossPro',
       shopInitials: 'CP',
       shopName: 'CrossPro',
-      title: 'Patín Eléctrico Cross Pro 10" — Motor 350W, Freno de Disco, Llantas Inflables, Autonomía hasta 25 km, Velocidad 25 km/h (Soporta 120 kg)',
-      shortName: 'Patín Eléctrico Cross Pro 10"',
+      title: 'Monopatín Eléctrico Cross Pro 10" — Motor 350W, Freno de Disco, Llantas Inflables, Autonomía hasta 25 km, Velocidad 25 km/h (Soporta 120 kg)',
+      shortName: 'Monopatín Eléctrico Cross Pro 10"',
       variant: 'Negro',
       variantFull: 'Negro / 10"',
       price: 27900,
@@ -3622,7 +3622,7 @@ window.PRODUCTS = {
       reviewsCount: '2,884',
       sold: '11,300 vendidos',
       stock: 12,
-      metaTitle: 'Patín Eléctrico Cross Pro 10" — Motor 350W, hasta 25 km/h | Envío Gratis Argentina',
+      metaTitle: 'Monopatín Eléctrico Cross Pro 10" — Motor 350W, hasta 25 km/h | Envío Gratis Argentina',
       metaDesc: 'Patín eléctrico Cross Pro 10": motor 350W, hasta 25 km/h, autonomía de 25 km, freno de disco y llantas inflables. Soporta 120 kg. 4.8★, 11,300 vendidos. Envío gratis a toda Argentina.',
 
       gallery: [
